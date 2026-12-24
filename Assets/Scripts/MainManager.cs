@@ -153,22 +153,20 @@ public class MainManager : MonoBehaviour
                 brickScript.PointValue = brickScript.row * levelData.levelPoints;
                 brickScript.onDestroyed.AddListener(AddPoint);
                 GameUIData.Instance.AddBrick();
-                //ToDo: Use method in Brick
-                //ToDo: Set text to show point value
                 //Get Canvas
-                //Get Text
                 Transform myCanvas = brick.transform.Find("Canvas");
                 if (myCanvas != null)
                 {
+                    //Get Text
                     Transform myText = myCanvas.transform.Find("Text");
                     if (myText != null)
                     {
                         if (myText.TryGetComponent<TMPro.TextMeshProUGUI>(out var tmpText))
                         {
+                            //Set text to show point value
                             tmpText.text = $"{brickScript.PointValue:000}";
                         }
                     }
-                    //ToDo: Set text color to be same as brick
                 }
             }
         }
@@ -179,9 +177,9 @@ public class MainManager : MonoBehaviour
         for (int i = 0; i < levelData.numberOfEnemies; i++)
         {
             //Get random x and y
-            //UnityEngine.Vector3 loc = new UnityEngine.Vector3(Random.Range(minX, maxX), Random.Range(minY, maxY), 0);
+            UnityEngine.Vector3 loc = new UnityEngine.Vector3(Random.Range(minX, maxX), Random.Range(minY, maxY), 0);
             //_ = Instantiate(enemyPrefab, loc,UnityEngine.Quaternion.identity);
-            _ = Instantiate(enemyPrefab);
+            _ = Instantiate(enemyPrefab, loc, UnityEngine.Quaternion.identity);
         }
     }
     private void CalculateConstraints()
